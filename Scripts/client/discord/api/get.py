@@ -29,13 +29,10 @@ def get_channel_id(token: str, guild_id: str, current_project: str) -> str:
     data = response.json()
 
     for d in data:
-        if d.get("name") == "Text Channels":
-            t_id = d["id"]
+        if d.get("name") == current_project and d.get("type") == 0:
+            return d["id"]
 
-        if d.get("name") == current_project and d.get("parent_id") == t_id:
-            channel_id = d["id"]
-
-    return channel_id
+    return ""
 
 
 def get_guild_members(token: str, guild_id: str) -> list:
